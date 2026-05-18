@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="App navigation">
+      <div class="brand">
+        <span class="brand-mark">Rs</span>
+        <div>
+          <strong>SmartTrack</strong>
+          <small>Expense Manager</small>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <a class="nav-item active" href="#dashboard" aria-label="Dashboard">
+          <span>DB</span>
+          Dashboard
+        </a>
+        <a class="nav-item" href="#transactions" aria-label="Transactions">
+          <span>TX</span>
+          Transactions
+        </a>
+        <a class="nav-item" href="#analytics" aria-label="Analytics">
+          <span>AN</span>
+          Analytics
+        </a>
+      </nav>
+
+      <div class="profile-card">
+        <div class="avatar">A</div>
+        <div>
+          <strong id="profileName">Amruta</strong>
+          <small id="profileHint">Local account</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Personal finance</p>
+          <h1>Dashboard</h1>
+          <span id="updatedAt">Updated just now</span>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">Dark</button>
+          <button class="ghost-button" id="exportButton">Export PDF</button>
+          <button class="primary-button" id="openModalButton">+ Add Expense</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" id="dashboard">
+        <article class="summary-card">
+          <span>Total Balance</span>
+          <strong id="balanceValue">Rs 0</strong>
+          <small>Income minus expenses</small>
+        </article>
+        <article class="summary-card">
+          <span>Total Income</span>
+          <strong class="success" id="incomeValue">Rs 0</strong>
+          <small>This month</small>
+        </article>
+        <article class="summary-card">
+          <span>Total Expenses</span>
+          <strong class="danger" id="expenseValue">Rs 0</strong>
+          <small>This month</small>
+        </article>
+        <article class="summary-card">
+          <span>Transactions</span>
+          <strong id="transactionCount">0</strong>
+          <small>Saved locally</small>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <form class="expense-form panel" id="expenseForm">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Quick entry</p>
+              <h2>Add Transaction</h2>
+            </div>
+          </div>
+
+          <label>
+            Title
+            <input type="text" id="titleInput" placeholder="Groceries, Salary, Rent..." required>
+          </label>
+
+          <label>
+            Amount
+            <input type="number" id="amountInput" placeholder="0.00" min="1" step="0.01" required>
+          </label>
+
+          <div class="field-row">
+            <label>
+              Type
+              <select id="typeInput">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </label>
+
+            <label>
+              Category
+              <select id="categoryInput"></select>
+            </label>
+          </div>
+
+          <label>
+            Date
+            <input type="date" id="dateInput" required>
+          </label>
+
+          <button class="primary-button full" type="submit" id="submitButton">Add Transaction</button>
+        </form>
+
+        <section class="panel chart-panel" id="analytics">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Analytics</p>
+              <h2>Spending by Category</h2>
+            </div>
+            <span id="monthLabel"></span>
+          </div>
+          <div class="chart-layout">
+            <canvas id="categoryChart" width="320" height="320" aria-label="Category expense chart"></canvas>
+            <div class="legend-list" id="categoryLegend"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="section-title transaction-heading">
+          <div>
+            <p class="eyebrow">Records</p>
+            <h2>Transaction History</h2>
+          </div>
+
+          <div class="filters">
+            <input type="search" id="searchInput" placeholder="Search transactions...">
+            <select id="filterCategory"></select>
+            <select id="filterType">
+              <option value="all">All Types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select id="sortInput">
+              <option value="newest">Date (Newest)</option>
+              <option value="oldest">Date (Oldest)</option>
+              <option value="highest">Amount (High)</option>
+              <option value="lowest">Amount (Low)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Transaction</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="transactionBody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="emptyState">No transactions found. Add your first expense to begin.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
